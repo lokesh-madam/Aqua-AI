@@ -1,0 +1,3 @@
+Temperature_C,Colour_HU,Zinc_mgL,Lead_mgL,Mercury_mgL,Iron_mgL,Manganese_mgL,BOD_mgL,COD_mgL,Phenols_mgL,OilGrease_mgL,Pesticides_mgL,Total_Coliform_CFU,Fecal_Coliform_CFU,Phytoplankton_count,Zooplankton_count,Alpha_Emitter_pCil,Cadmium_mgL,Chromium_mgL,Copper_mgL,Nitrate_mgL,Odour_Intensity,Taste_Intensity,Turbidity_NTU,pH,Sulphate_mgL,Fluoride_mgL,Beta_Emitter_pCil
+25.5,10,0.5,0.01,0.001,0.2,0.05,2.0,10.0,0.001,0.5,0.001,5,0,100,20,0.5,0.003,0.05,1.0,10.0,1,1,2.5,7.2,150.0,0.8,1.0
+28.0,15,0.8,0.02,0.002,0.4,0.08,4.0,20.0,0.002,1.0,0.002,10,2,200,40,1.0,0.005,0.08,1.5,15.0,2,2,4.0,6.8,200.0,1.2,2.0

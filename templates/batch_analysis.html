@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="glass-panel p-5 d-flex flex-column align-items-center justify-content-center mx-auto"
+        style="max-width: 1000px; width: 95%;">
+        <h3 class="text-white text-center mb-5">
+            <i class="bi bi-file-spreadsheet me-2"></i>
+            Upload CSV File for Batch Analysis
+        </h3>
+
+        <form id="batchForm" method="POST" action="/batch_predict" enctype="multipart/form-data" class="w-100">
+            <div class="batch-upload-area mb-4">
+                <div class="upload-icon text-white mb-3">
+                    <i class="bi bi-cloud-upload" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="text-white">Drag & Drop CSV File Here</h5>
+                <p class="text-white-50">or click to browse</p>
+                <input type="file" class="form-control" id="csvFile" name="file" accept=".csv" required>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill w-50">
+                    <i class="bi bi-upload"></i> Analyze
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

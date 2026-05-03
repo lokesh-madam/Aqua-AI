@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid py-5 mt-4">
+    <div class="glass-panel p-4 text-center w-100">
+        {% if error %}
+        <div class="text-danger mb-4">
+            <i class="bi bi-exclamation-triangle-fill display-1"></i>
+        </div>
+        <h2 class="text-white mb-4">Analysis Failed</h2>
+        <p class="text-white-50 lead">{{ error }}</p>
+        {% else %}
+        {% if result_type == 'single' %}
+        <!-- Single Analysis Result -->
+        <div class="result-icon-wrapper mb-4">
+            {% if data.class == 1 %}
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+            {% else %}
+            <i class="bi bi-x-circle-fill text-danger" style="font-size: 5rem;"></i>
+            {% endif %}
+        </div>
+
+        <h1 class="display-3 fw-bold text-white mb-3">{{ data.prediction }}</h1>
+        <p class="lead text-white-50 mb-5">
+            {% if data.class == 1 %}
+            This water sample is safe for consumption.
+            {% else %}
+            This water sample is NOT safe for consumption.
+            {% endif %}
+        </p>
+
+        <div class="confidence-wrapper mb-5 w-50 mx-auto">
+            <div class="d-flex justify-content-between text-white mb-2">
+                <span>Confidence Score</span>
+                <span>{{ "%.1f"|format(data.confidence * 100) }}%</span>
+            </div>
+            <div class="progress" style="height: 10px; background: rgba(255,255,255,0.2);">
+                <div class="progress-bar bg-white" role="progressbar" style="width: {{ data.confidence * 100 }}%"></div>
+            </div>
+        </div>
+
+        <div class="row mt-4 mb-4">
+            <div class="col-md-10 mx-auto">
+                <h5 class="text-white mb-3">Parameter Analysis vs Safe Limits</h5>
+                <div style="height: 250px;">
+                    <canvas id="singleAnalysisChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const ctx = document.getElementById('singleAnalysisChart').getContext('2d');
+
+                // Safe limits (simplified for visualization)
+                const limits = {
+                    'pH': 8.5,
+                    'Turbidity': 5,
+                    'Iron': 0.3,
+                    'Nitrate': 45,
+                    'Sulphate': 250
+                };
+
+                const labels = Object.keys(limits);
+                const safeValues = Object.values(limits);
+                // Extract values from python data
+                const userValues = [
+                    {{ data.inputs.pH if data.inputs else 0 }},
+                    {{ data.inputs.Turbidity_NTU if data.inputs else 0 }},
+                    {{ data.inputs.Iron_mgL if data.inputs else 0 }},
+                    {{ data.inputs.Nitrate_mgL if data.inputs else 0 }},
+                    {{ data.inputs.Sulphate_mgL if data.inputs else 0 }}
+                ];
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Your Sample',
+                        data: userValues,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Safe Limit (Max)',
+                        data: safeValues,
+                        type: 'line',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2,
+                        pointStyle: 'crossRot',
+                        radius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: 'white' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'white' }
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: 'white' } }
+                    }
+                }
+            });
+            });
+        </script>
+
+        {% elif result_type == 'batch' %}
+        <!-- Batch Analysis Result -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="stat-card p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
+                    <h2 class="text-white fw-bold">{{ data.summary.total }}</h2>
+                    <small class="text-white-50">Total Samples</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card p-3 rounded-3" style="background: rgba(16, 185, 129, 0.2);">
+                    <h2 class="text-success fw-bold">{{ data.summary.potable }}</h2>
+                    <small class="text-white-50">Potable</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card p-3 rounded-3" style="background: rgba(239, 68, 68, 0.2);">
+                    <h2 class="text-danger fw-bold">{{ data.summary.non_potable }}</h2>
+                    <small class="text-white-50">Non-Potable</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-6 mx-auto">
+                <div class="glass-panel p-4">
+                    <h5 class="text-white mb-3">Potability Distribution</h5>
+                    <div style="height: 300px; display: flex; justify-content: center;">
+                        <canvas id="batchPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const ctxBatch = document.getElementById('batchPieChart').getContext('2d');
+                new Chart(ctxBatch, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Potable', 'Non-Potable'],
+                        datasets: [{
+                            data: [{{ data.summary.potable }}, {{ data.summary.non_potable }}],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.7)',
+                                'rgba(239, 68, 68, 0.7)'
+                            ],
+                            borderColor: [
+                                'rgba(16, 185, 129, 1)',
+                                'rgba(239, 68, 68, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: 'white' }
+                            }
+                        }
+                    }
+                });
+            });
+        </script>
+
+        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-dark table-hover table-borderless bg-transparent">
+                <thead class="sticky-top" style="background: rgba(0,0,0,0.5);">
+                    <tr>
+                        <th>Row</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data.results %}
+                    <tr>
+                        <td>{{ row.row }}</td>
+                        <td>
+                            <span
+                                class="badge rounded-pill {{ 'bg-success' if row.prediction == 'Potable' else 'bg-danger' }}">
+                                {{ row.prediction }}
+                            </span>
+                        </td>
+                        <td>{{ "%.1f"|format(row.confidence * 100) }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <div class="mt-5">
+            <a href="/" class="btn btn-outline-light btn-lg px-5 rounded-pill">
+                <i class="bi bi-arrow-left me-2"></i> Back to Home
+            </a>
+            <a href="{{ '/single' if result_type == 'single' else '/batch' }}"
+                class="btn btn-light btn-lg px-5 rounded-pill ms-3">
+                <i class="bi bi-arrow-repeat me-2"></i> New Analysis
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

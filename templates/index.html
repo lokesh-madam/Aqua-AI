@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section d-flex flex-column align-items-center justify-content-center text-center flex-grow-1">
+    <div class="container">
+        <!-- Centered Title -->
+        <h1 class="display-3 fw-bold mb-4">
+            <i class="bi bi-droplet-fill text-primary"></i> <br/>
+            Water Quality Analysis
+        </h1>
+        <p class="lead mb-5 text-white-50 mx-auto" style="max-width: 700px;">
+            Advanced machine learning system for real-time water potability prediction.
+            Analyze 28 water quality parameters instantly.
+        </p>
+
+        <!-- Feature Icons (Below Text) -->
+        <div class="feature-cards justify-content-center mb-5" style="display: flex; gap: 2rem;">
+            <div class="feature-card px-4 py-3">
+                <i class="bi bi-speedometer2 mb-2"></i>
+                <h5>Real-time Analysis</h5>
+            </div>
+            <div class="feature-card px-4 py-3">
+                <i class="bi bi-file-earmark-spreadsheet mb-2"></i>
+                <h5>Batch Processing</h5>
+            </div>
+            <div class="feature-card px-4 py-3">
+                <i class="bi bi-graph-up mb-2"></i>
+                <h5>88% Accuracy</h5>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons (Edge Light Effect) -->
+        <div class="d-flex gap-4 justify-content-center mt-4">
+            <a href="/single" class="btn btn-edge-light btn-lg px-5 py-3 rounded-pill">
+                <i class="bi bi-droplet-fill me-2"></i> Single Analysis
+            </a>
+            <a href="/batch" class="btn btn-edge-light btn-lg px-5 py-3 rounded-pill">
+                <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i> Batch Analysis
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

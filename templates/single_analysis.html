@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="full-screen-container">
+    <div class="compact-form-container glass-panel">
+        <h4 class="text-white text-center mb-4">
+            <i class="bi bi-droplet-fill me-2"></i>Parameter Input
+        </h4>
+
+        <form id="predictionForm" method="POST" action="/predict">
+            <div class="compact-grid">
+                <!-- Physical -->
+                <div class="compact-input-group">
+                    <label class="compact-label">Temperature (°C)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-thermometer-half input-icon"></i>
+                        <input type="number" class="compact-input" name="Temperature_C" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Colour (HU)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-palette input-icon"></i>
+                        <input type="number" class="compact-input" name="Colour_HU" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Turbidity (NTU)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-cloud-haze input-icon"></i>
+                        <input type="number" class="compact-input" name="Turbidity_NTU" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Odour</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-wind input-icon"></i>
+                        <input type="number" class="compact-input" name="Odour_Intensity" step="1" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Taste</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-cup-hot input-icon"></i>
+                        <input type="number" class="compact-input" name="Taste_Intensity" step="1" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">pH</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-droplet input-icon"></i>
+                        <input type="number" class="compact-input" name="pH" step="0.01" required>
+                    </div>
+                </div>
+
+                <!-- Heavy Metals -->
+                <div class="compact-input-group">
+                    <label class="compact-label">Zinc (mg/L)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-nut input-icon"></i>
+                        <input type="number" class="compact-input" name="Zinc_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Lead (mg/L)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-hexagon-fill input-icon"></i>
+                        <input type="number" class="compact-input" name="Lead_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Mercury (mg/L)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-thermometer input-icon"></i>
+                        <input type="number" class="compact-input" name="Mercury_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Iron (mg/L)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-hammer input-icon"></i>
+                        <input type="number" class="compact-input" name="Iron_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Manganese</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-minecart-loaded input-icon"></i>
+                        <input type="number" class="compact-input" name="Manganese_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Cadmium</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-battery input-icon"></i>
+                        <input type="number" class="compact-input" name="Cadmium_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Chromium</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-gear-wide input-icon"></i>
+                        <input type="number" class="compact-input" name="Chromium_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Copper</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-lightning-charge input-icon"></i>
+                        <input type="number" class="compact-input" name="Copper_mgL" step="0.01" required>
+                    </div>
+                </div>
+
+                <!-- Organics & Nutrients -->
+                <div class="compact-input-group">
+                    <label class="compact-label">BOD</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-virus input-icon"></i>
+                        <input type="number" class="compact-input" name="BOD_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">COD</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-radioactive input-icon"></i>
+                        <input type="number" class="compact-input" name="COD_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Phenols</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-kanban input-icon"></i>
+                        <input type="number" class="compact-input" name="Phenols_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Oil & Grease</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-droplet-half input-icon"></i>
+                        <input type="number" class="compact-input" name="OilGrease_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Pesticides</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-bug input-icon"></i>
+                        <input type="number" class="compact-input" name="Pesticides_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Nitrate</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-flower1 input-icon"></i>
+                        <input type="number" class="compact-input" name="Nitrate_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Sulphate</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-heptagon input-icon"></i>
+                        <input type="number" class="compact-input" name="Sulphate_mgL" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Fluoride</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-shield-check input-icon"></i>
+                        <input type="number" class="compact-input" name="Fluoride_mgL" step="0.01" required>
+                    </div>
+                </div>
+
+                <!-- Biological -->
+                <div class="compact-input-group">
+                    <label class="compact-label">Total Coliform</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-bug-fill input-icon"></i>
+                        <input type="number" class="compact-input" name="Total_Coliform_CFU" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Fecal Coliform</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-emoji-dizzy input-icon"></i>
+                        <input type="number" class="compact-input" name="Fecal_Coliform_CFU" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Phytoplankton</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-flower3 input-icon"></i>
+                        <input type="number" class="compact-input" name="Phytoplankton_count" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Zooplankton</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-life-preserver input-icon"></i>
+                        <input type="number" class="compact-input" name="Zooplankton_count" step="0.01" required>
+                    </div>
+                </div>
+
+                <!-- Radiological -->
+                <div class="compact-input-group">
+                    <label class="compact-label">Alpha Emitter</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-sun input-icon"></i>
+                        <input type="number" class="compact-input" name="Alpha_Emitter_pCil" step="0.01" required>
+                    </div>
+                </div>
+                <div class="compact-input-group">
+                    <label class="compact-label">Beta Emitter</label>
+                    <div class="input-icon-wrapper">
+                        <i class="bi bi-radioactive input-icon"></i>
+                        <input type="number" class="compact-input" name="Beta_Emitter_pCil" step="0.01" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons (Centered & Moved Out) -->
+            <div class="d-flex justify-content-center gap-3 mt-5">
+                <button type="button" id="randomBtn" class="btn btn-outline-light btn-lg rounded-pill px-5">
+                    <i class="bi bi-shuffle me-2"></i> Random
+                </button>
+                <button type="submit" class="btn btn-primary btn-edge-light btn-lg rounded-pill px-5">
+                    <i class="bi bi-search me-2"></i> Analyze
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const defaults = {
+            'Temperature_C': 25.0, 'Colour_HU': 15.0, 'Turbidity_NTU': 4.0, 'Odour_Intensity': 1, 'Taste_Intensity': 1,
+            'pH': 7.2, 'Zinc_mgL': 0.5, 'Lead_mgL': 0.01, 'Mercury_mgL': 0.001, 'Iron_mgL': 0.1, 'Manganese_mgL': 0.05,
+            'Cadmium_mgL': 0.001, 'Chromium_mgL': 0.02, 'Copper_mgL': 0.1, 'BOD_mgL': 5.0, 'COD_mgL': 10.0,
+            'Phenols_mgL': 0.001, 'OilGrease_mgL': 0.5, 'Pesticides_mgL': 0.001, 'Nitrate_mgL': 10.0, 'Sulphate_mgL': 150.0,
+            'Fluoride_mgL': 1.0, 'Total_Coliform_CFU': 10, 'Fecal_Coliform_CFU': 0, 'Phytoplankton_count': 50,
+            'Zooplankton_count': 20, 'Alpha_Emitter_pCil': 0.1, 'Beta_Emitter_pCil': 1.0
+        };
+
+        // Set Defaults
+        const setValues = (values) => {
+            for (const [name, value] of Object.entries(values)) {
+                const input = document.querySelector(`input[name="${name}"]`);
+                if (input) input.value = value;
+            }
+        };
+
+        setValues(defaults);
+
+        // Random Generator
+        document.getElementById('randomBtn').addEventListener('click', () => {
+            const randoms = {};
+            for (const key of Object.keys(defaults)) {
+                // Generate random variation +/- 50% of default or purely random ranges
+                let val = defaults[key];
+                if (val === 0) val = 1; // Avoid 0 multiplication
+                
+                let randomVal;
+                if (['Odour_Intensity', 'Taste_Intensity'].includes(key)) {
+                    randomVal = Math.floor(Math.random() * 3); // 0-2
+                } else if (key === 'pH') {
+                    randomVal = 6 + Math.random() * 3; // 6-9
+                } else {
+                     randomVal = Math.abs(val * (0.5 + Math.random())); 
+                }
+                
+                // Format to 2 decimal places to match step="0.01"
+                randoms[key] = parseFloat(randomVal.toFixed(2));
+            }
+            setValues(randoms);
+        });
+    });
+</script>
+{% endblock %}
